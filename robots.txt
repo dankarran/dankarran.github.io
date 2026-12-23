@@ -1,0 +1,5 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://dankarran.github.io/isleofman-opendata/sitemap.xml
+
