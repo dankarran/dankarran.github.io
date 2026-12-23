@@ -5,17 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Dan Karran</title>
-  <meta name="description" content="Dan Karran's projects on GitHub Pages">
+  <meta name="description" content="Dan Karran's mapping and open data projects">
   <link rel="canonical" href="https://dankarran.github.io/">
   <style>
     :root { color-scheme: light dark; }
-    body { max-width: 38rem; margin: 0 auto; padding: 3rem 1.25rem; font: 1.0625rem/1.55 system-ui, sans-serif; }
+    :root {
+      --text: #222; --muted: #555; --link: #0b5cad; --page: #fff;
+      --border: #ddd; --rule: #e6e8eb; --head: #f5f6f8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: #e6e6e6; --muted: #b8bcc2; --link: #8ab8ec; --page: #16181b;
+        --border: #3a3e44; --rule: #2e3237; --head: #212429;
+      }
+    }
+    body { max-width: 60rem; margin: 0 auto; padding: 3rem 1.5rem; font: 1rem/1.4 system-ui, sans-serif;
+      background: var(--page); color: var(--text); }
+    a { color: var(--link); }
     h1 { margin: 0 0 0.25rem; line-height: 1.2; }
     h2 { margin: 2.5rem 0 1rem; font-size: 1.25rem; }
     ul { margin: 0; padding: 0; list-style: none; }
     .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
-    .projects li + li { margin-top: 1.25rem; }
-    .projects p { margin: 0.125rem 0 0; }
+
+    /* Project tiles, styled like the reports on the Isle of Man open data site */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.8rem; }
+    .tile { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; }
+    .tile-head { padding: 0.65rem 1rem 0.55rem; background: var(--head); border-bottom: 1px solid var(--rule); font-weight: 600; }
+    .tile-body { padding: 0.6rem 1rem 0.8rem; font-size: 0.9rem; color: var(--muted); }
+    .tile-body p { margin: 0; }
   </style>
 </head>
 <body>
@@ -27,10 +44,24 @@
     </ul>
 
     <h2>Projects</h2>
-    <ul class="projects">
-      <li>
-        <a href="https://dankarran.github.io/isleofman-opendata/">Isle of Man open data</a>
-        <p>Cleaned and combined open datasets for the Isle of Man, with reports built on top of them.</p>
+    <ul class="cards">
+      <li class="tile">
+        <div class="tile-head"><a href="https://dankarran.github.io/isleofman-opendata/">Isle of Man open data</a></div>
+        <div class="tile-body">
+          <p>Cleaned and combined open datasets for the Isle of Man, with reports built on top of them.</p>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head"><a href="https://themap.im/">themap.im</a></div>
+        <div class="tile-body">
+          <p>A full-screen, searchable map of the Isle of Man, in English or Manx.</p>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head"><a href="https://kaart.im/">kaart.im</a></div>
+        <div class="tile-body">
+          <p><span lang="gv">Kaart Çheerey</span>, a map of the world with country names in Manx.</p>
+        </div>
       </li>
     </ul>
   </main>
